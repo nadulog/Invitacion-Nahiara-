@@ -20,88 +20,120 @@
     <title>Mis XV · Nahiara</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" />
-    <link rel="preload" as="image" href="assets/intro.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="assets/boton.webp" />
-    <link rel="preload" as="image" href="assets/fondo/portada.webp?v=3" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Mystery+Quest&display=swap" />
+    <link rel="preload" as="image" href="assets/intro.webp?v=4" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/fondo/portada.webp?v=4" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body class="con-intro">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="adorno" viewBox="0 0 400 50">
+        <path d="M200 4c5 12 5 30 0 42-5-12-5-30 0-42Z" fill="currentColor" />
+        <path d="M20 26q60-9 118 0c30 5 46-1 46-12 0-9-14-10-15-1 0 5 6 6 8 2M380 26q-60-9-118 0c-30 5-46-1-46-12 0-9 14-10 15-1 0 5-6 6-8 2M160 32c8 12 24 10 26 0M240 32c-8 12-24 10-26 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="14" cy="26" r="4" fill="currentColor" /><circle cx="386" cy="26" r="4" fill="currentColor" />
+      </symbol>
+    </svg>
+
     <div class="intro" role="dialog" aria-modal="true" aria-label="Mis XV, Nahiara">
       <div class="intro__ventana">
-        <img src="assets/intro.webp" alt="Mis XV, Nahiara" width="1122" height="1402" fetchpriority="high" />
-        <button class="intro__boton" type="button" data-musica="si" style="top: 59.5%">Entrar con música</button>
-        <button class="intro__boton" type="button" data-musica="no" style="top: 69%">Entrar sin música</button>
+        <div class="intro__hoja"></div>
+        <div class="intro__hoja intro__hoja--der"></div>
+        <p class="intro__titulo"><small>Mis XV</small>Nahiara</p>
+        <button class="intro__boton" type="button" data-musica="si">Entrar con música</button>
+        <button class="intro__boton" type="button" data-musica="no">Entrar sin música</button>
       </div>
     </div>
 
-    <!-- --alto: alto de la sección; --o: corrimiento de la pieza original dentro de la sección.
-         Las zonas (--x --y --an --al) están en píxeles de la pieza original de 1122 de ancho. -->
+    <!-- --alto: alto de la sección; --o: corrimiento de la escena original dentro de la sección.
+         Las zonas (--x --y --an --al) están en píxeles de la escena original de 1122 de ancho. -->
     <main class="tira" aria-label="Invitación a los XV de Nahiara">
-      <section class="pieza" data-pieza="portada" style="--alto: 1663; --o: 0">
-        <h1 class="sr-only">Mis XV, Nahiara</h1>
-        <img src="assets/fondo/portada.webp?v=3" alt="" width="1122" height="1663" />
+      <section class="pieza" data-pieza="portada" style="--alto: 1930; --o: 0">
+        <img src="assets/fondo/portada.webp?v=4" alt="" width="1122" height="1930" />
+        <h1 class="portada-titulo">
+          <span class="zona mis" style="--x: 230; --y: 778; --an: 662; --al: 90">Mis</span>
+          <span class="zona xv" style="--x: 230; --y: 880; --an: 662; --al: 320">XV</span>
+          <span class="zona nombre" style="--x: 215; --y: 1245; --an: 692; --al: 200">Nahiara</span>
+        </h1>
+        <svg class="zona adorno" style="--x: 371; --y: 1200; --an: 380; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
       </section>
 
-      <section class="pieza" data-pieza="invitados" style="--alto: 1379; --o: -20">
-        <h2 class="sr-only">Invitados. Esta invitación fue creada especialmente para</h2>
-        <img src="assets/fondo/invitados.webp?v=3" alt="" width="1122" height="1379" />
-        <p id="nombres-invitados" class="zona nombres" style="--x: 150; --y: 715; --an: 815; --al: 258"></p>
-        <p id="cantidad-lugares" class="zona lugares" style="--x: 150; --y: 1020; --an: 780; --al: 80"></p>
+      <section class="pieza" data-pieza="invitados" style="--alto: 1865; --o: -65">
+        <img src="assets/fondo/invitados.webp?v=4" alt="" width="1122" height="1865" />
+        <h2 class="zona titulo" style="--x: 240; --y: 575; --an: 642; --al: 120">Invitados</h2>
+        <svg class="zona adorno" style="--x: 391; --y: 700; --an: 340; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
+        <p class="zona texto cursiva" style="--x: 290; --y: 755; --an: 542; --al: 130">Esta invitación fue creada<br />especialmente para</p>
+        <p id="nombres-invitados" class="zona nombres" style="--x: 276; --y: 905; --an: 570; --al: 270"></p>
+        <p id="cantidad-lugares" class="zona lugares" style="--x: 260; --y: 1185; --an: 602; --al: 80"></p>
       </section>
 
-      <section class="pieza" data-pieza="cuenta-regresiva" style="--alto: 1360; --o: -2">
-        <h2 class="sr-only">Falta cada vez menos</h2>
-        <img src="assets/fondo/cuenta-regresiva.webp?v=3" alt="" width="1122" height="1360" />
+      <section class="pieza" data-pieza="cuenta-regresiva" style="--alto: 1865; --o: -65">
+        <img src="assets/fondo/cuenta-regresiva.webp?v=4" alt="" width="1122" height="1865" loading="lazy" />
+        <h2 class="zona titulo claro" style="--x: 220; --y: 860; --an: 682; --al: 200">Falta cada<br />vez menos</h2>
         <div role="timer" aria-label="Tiempo restante para la fiesta">
-          <span id="dias" class="zona numero" style="--x: 67; --y: 1050; --an: 240; --al: 170">00</span>
-          <span id="horas" class="zona numero" style="--x: 306; --y: 1050; --an: 240; --al: 170">00</span>
-          <span id="minutos" class="zona numero" style="--x: 551; --y: 1050; --an: 240; --al: 170">00</span>
-          <span id="segundos" class="zona numero" style="--x: 807; --y: 1050; --an: 240; --al: 170">00</span>
+            <span id="dias" class="zona numero claro" style="--x: 230; --y: 1105; --an: 321; --al: 170">00</span>
+            <span class="zona rotulo claro" style="--x: 230; --y: 1270; --an: 321; --al: 60">Días</span>
+            <span id="horas" class="zona numero claro" style="--x: 571; --y: 1105; --an: 321; --al: 170">00</span>
+            <span class="zona rotulo claro" style="--x: 571; --y: 1270; --an: 321; --al: 60">Horas</span>
+            <span id="minutos" class="zona numero claro" style="--x: 230; --y: 1370; --an: 321; --al: 170">00</span>
+            <span class="zona rotulo claro" style="--x: 230; --y: 1535; --an: 321; --al: 60">Minutos</span>
+            <span id="segundos" class="zona numero claro" style="--x: 571; --y: 1370; --an: 321; --al: 170">00</span>
+            <span class="zona rotulo claro" style="--x: 571; --y: 1535; --an: 321; --al: 60">Segundos</span>
         </div>
       </section>
 
-      <section class="pieza" data-pieza="fecha-hora" style="--alto: 1327; --o: -40">
-        <h2 class="sr-only">Fecha y hora: 29 de enero, 22:30 hs</h2>
-        <img src="assets/fondo/fecha-hora.webp?v=3" alt="" width="1122" height="1327" loading="lazy" />
+      <section class="pieza" data-pieza="fecha-hora" style="--alto: 1865; --o: -65">
+        <img src="assets/fondo/fecha-hora.webp?v=4" alt="" width="1122" height="1865" loading="lazy" />
+        <h2 class="zona titulo chico" style="--x: 280; --y: 715; --an: 562; --al: 90">Fecha y hora</h2>
+        <svg class="zona adorno" style="--x: 391; --y: 815; --an: 340; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
+        <p class="zona dia" style="--x: 280; --y: 895; --an: 562; --al: 290">29</p>
+        <p class="zona mes" style="--x: 280; --y: 1175; --an: 562; --al: 110">de enero</p>
+        <svg class="zona adorno" style="--x: 391; --y: 1305; --an: 340; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
+        <p class="zona hora" style="--x: 270; --y: 1365; --an: 582; --al: 130">22:30 hs</p>
       </section>
 
-      <section class="pieza" data-pieza="como-llegar" style="--alto: 1332; --o: -35">
-        <h2 class="sr-only">Cómo llegar</h2>
-        <img src="assets/fondo/como-llegar.webp?v=3" alt="" width="1122" height="1332" loading="lazy" />
-        <p id="lugar" class="zona lugar" style="--x: 110; --y: 1038; --an: 900; --al: 118"></p>
-        <a id="boton-mapa" class="zona boton" href="#" style="--x: 222; --y: 1172; --an: 678; --al: 147"><span class="sr-only">Ver ubicación</span></a>
+      <section class="pieza" data-pieza="como-llegar" style="--alto: 1865; --o: -65">
+        <img src="assets/fondo/como-llegar.webp?v=4" alt="" width="1122" height="1865" loading="lazy" />
+        <h2 class="zona titulo claro" style="--x: 120; --y: 1035; --an: 882; --al: 130">Cómo llegar</h2>
+        <p id="lugar" class="zona texto grande claro" style="--x: 130; --y: 1185; --an: 862; --al: 160"></p>
+        <a id="boton-mapa" href="#" class="zona boton" style="--x: 330; --y: 1400; --an: 560; --al: 130">Ver ubicación</a>
       </section>
 
-      <section class="pieza" data-pieza="dress-code" style="--alto: 1337; --o: -35">
-        <h2 class="sr-only">Dress code</h2>
-        <img src="assets/fondo/dress-code.webp?v=3" alt="" width="1122" height="1337" loading="lazy" />
-        <p id="dress-code" class="zona dress" style="--x: 60; --y: 500; --an: 560; --al: 130"></p>
-        <p id="evitar" class="zona evitar" style="--x: 60; --y: 630; --an: 560; --al: 150"></p>
+      <section class="pieza" data-pieza="dress-code" style="--alto: 1865; --o: -65">
+        <img src="assets/fondo/dress-code.webp?v=4" alt="" width="1122" height="1865" loading="lazy" />
+        <h2 class="zona titulo" style="--x: 190; --y: 285; --an: 742; --al: 130">Dress code</h2>
+        <svg class="zona adorno" style="--x: 391; --y: 425; --an: 340; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
+        <p id="dress-code" class="zona dress" style="--x: 190; --y: 480; --an: 742; --al: 120"></p>
+        <p id="evitar" class="zona texto grande" style="--x: 240; --y: 610; --an: 642; --al: 150"></p>
       </section>
 
-      <section class="pieza" data-pieza="regalo" style="--alto: 1342; --o: -30">
-        <h2 class="sr-only">Regalo. Mi mejor regalo es que me acompañes esa noche.</h2>
-        <img src="assets/fondo/regalo.webp?v=3" alt="" width="1122" height="1342" loading="lazy" />
-        <button id="boton-regalo" class="zona boton" type="button" style="--x: 198; --y: 1177; --an: 726; --al: 131"><span class="sr-only">Ver datos del regalo</span></button>
+      <section class="pieza" data-pieza="regalo" style="--alto: 1865; --o: -65">
+        <img src="assets/fondo/regalo.webp?v=4" alt="" width="1122" height="1865" loading="lazy" />
+        <h2 class="zona titulo" style="--x: 230; --y: 785; --an: 662; --al: 130">Regalo</h2>
+        <svg class="zona adorno" style="--x: 391; --y: 940; --an: 340; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
+        <p class="zona texto grande" style="--x: 220; --y: 985; --an: 682; --al: 330">Tu presencia es mi mejor regalo, pero si querés hacerme un obsequio, te paso mi alias</p>
+        <button id="boton-regalo" type="button" class="zona boton" style="--x: 291; --y: 1345; --an: 540; --al: 130">Ver alias</button>
       </section>
 
-      <section class="pieza" data-pieza="musica" style="--alto: 1342; --o: -30">
-        <h2 class="sr-only">Música. ¿Qué canción te va a hacer salir a bailar?</h2>
-        <img src="assets/fondo/musica.webp?v=3" alt="" width="1122" height="1342" loading="lazy" />
-        <a id="boton-cancion" class="zona boton" href="#" style="--x: 178; --y: 1166; --an: 765; --al: 150"><span class="sr-only">Agregar canción</span></a>
+      <section class="pieza" data-pieza="musica" style="--alto: 1865; --o: -65">
+        <img src="assets/fondo/musica.webp?v=4" alt="" width="1122" height="1865" loading="lazy" />
+        <h2 class="zona titulo claro" style="--x: 200; --y: 1015; --an: 722; --al: 140">Música</h2>
+        <svg class="zona adorno claro" style="--x: 391; --y: 1155; --an: 340; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
+        <p class="zona texto grande claro" style="--x: 200; --y: 1215; --an: 722; --al: 160">¿Qué canción te va a<br />hacer salir a bailar?</p>
+        <a id="boton-cancion" href="#" class="zona boton" style="--x: 281; --y: 1420; --an: 560; --al: 130">Agregar canción</a>
       </section>
 
-      <section class="pieza" data-pieza="confirmacion" style="--alto: 1347; --o: -30">
-        <h2 class="sr-only">Confirmación de asistencia. ¿Contamos con vos?</h2>
-        <img src="assets/fondo/confirmacion.webp?v=3" alt="" width="1122" height="1347" loading="lazy" />
-        <p id="confirmar-hasta" class="zona hasta" style="--x: 159; --y: 1088; --an: 805; --al: 72"></p>
+      <section class="pieza" data-pieza="confirmacion" style="--alto: 1930; --o: -65">
+        <img src="assets/fondo/confirmacion.webp?v=4" alt="" width="1122" height="1930" loading="lazy" />
+        <h2 class="zona titulo medio" style="--x: 220; --y: 815; --an: 682; --al: 220">Confirmación<br />de asistencia</h2>
+        <svg class="zona adorno" style="--x: 391; --y: 1040; --an: 340; --al: 50" viewBox="0 0 400 50" aria-hidden="true"><use href="#adorno" /></svg>
+        <p class="zona texto grande cursiva" style="--x: 230; --y: 1095; --an: 662; --al: 75">¿Contamos con vos?</p>
+        <p id="confirmar-hasta" class="zona texto" style="--x: 220; --y: 1180; --an: 682; --al: 70"></p>
         <!-- Con ?invite=token, invitation-personalization.js cambia este link por el de cada invitado. -->
-        <a id="boton-confirmar" class="zona boton" href="https://bloomdate-rsvp.netlify.app/r/cumple-xv-nahiara" target="_blank" rel="noreferrer" style="--x: 159; --y: 1167; --an: 805; --al: 130"><span class="sr-only">Confirmar asistencia</span></a>
+        <a id="boton-confirmar" href="https://bloomdate-rsvp.netlify.app/r/cumple-xv-nahiara" target="_blank" rel="noreferrer" class="zona boton" style="--x: 251; --y: 1300; --an: 620; --al: 130">Confirmar asistencia</a>
       </section>
 
       <footer class="pieza" data-pieza="footer" style="--alto: 349; --o: -25">
-        <img src="assets/fondo/footer.webp?v=3" alt="Creado con mucho amor por BloomDate" width="1122" height="349" loading="lazy" />
+        <img src="assets/fondo/footer.webp?v=4" alt="Creado con mucho amor por BloomDate" width="1122" height="349" loading="lazy" />
         <a class="zona red" href="https://wa.me/541140436324" target="_blank" rel="noreferrer" aria-label="WhatsApp de BloomDate" style="--x: 323; --y: 151; --an: 130; --al: 130"></a>
         <a class="zona red" href="https://www.instagram.com/bloomdate.invitaciones/" target="_blank" rel="noreferrer" aria-label="Instagram de BloomDate" style="--x: 496; --y: 151; --an: 130; --al: 130"></a>
         <a class="zona red" href="https://bloomdate-site.netlify.app/" target="_blank" rel="noreferrer" aria-label="Sitio web de BloomDate" style="--x: 670; --y: 151; --an: 130; --al: 130"></a>
@@ -124,8 +156,8 @@
 
     <p id="aviso" class="aviso" role="status"></p>
 
-    <script src="hilo.js?v=3"></script>
-    <script src="script.js?v=3"></script>
+    <script src="hilo.js?v=4"></script>
+    <script src="script.js?v=4"></script>
     <script src="assets/invitation-personalization.js"></script>
   </body>
 </html>
