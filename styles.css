@@ -45,7 +45,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .intro__hoja {
   position: absolute;
   inset: 0 50% 0 0;
-  background: url("assets/intro.webp?v=5") 0 0 / 200% 100%;
+  background: url("assets/intro.webp?v=7") 0 0 / 200% 100%;
   transform-origin: 0 50%;
   backface-visibility: hidden;
 }
@@ -163,6 +163,24 @@ h1, h2 { font-weight: 400; }
 .relato h2 { margin: 0; font-size: 6.4cqw; line-height: 1.05; letter-spacing: 0.04em; white-space: nowrap; text-transform: uppercase; }
 .relato p { margin: 0; }
 .relato img { width: 84%; height: auto; }
+
+/* Murciélago: ala izquierda, ala derecha y cuerpo fijo encima; las alas giran desde el cuerpo. */
+.murcielago { position: absolute; z-index: 1; pointer-events: none; }
+.murcielago i {
+  position: absolute;
+  inset: 0;
+  background: 0 0 / 100% 100% no-repeat;
+  transform-origin: var(--cx) var(--cy);
+}
+.murcielago i:nth-child(1) { --lado: 1; clip-path: inset(-30% calc(100% - var(--cx)) -30% 0); }
+.murcielago i:nth-child(2) { --lado: -1; clip-path: inset(-30% 0 -30% var(--cx)); }
+.murcielago i:nth-child(3) { clip-path: inset(0 calc(94% - var(--cx)) 0 calc(var(--cx) - 6%)); }
+.murcielago i:not(:nth-child(3)) { animation: aletear var(--ritmo) ease-in-out var(--espera) infinite alternate; }
+@keyframes aletear {
+  from { transform: rotate(calc(var(--lado) * 13deg)) scaleX(0.92); }
+  to { transform: rotate(calc(var(--lado) * -24deg)) scaleX(0.84); }
+}
+@media (prefers-reduced-motion: reduce) { .murcielago i { animation: none !important; } }
 
 /* Aguja: el punto de apoyo es el ojo, por donde sale el hilo (la mueve script.js). */
 .aguja {
