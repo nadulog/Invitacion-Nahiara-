@@ -1,0 +1,5 @@
+_originales/
+_tool/
+__pycache__/
+Thumbs.db
+.DS_Store

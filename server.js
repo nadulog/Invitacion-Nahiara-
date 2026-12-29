@@ -1,0 +1,58 @@
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const root = __dirname;
+const port = Number(process.env.PORT || 5173);
+const types = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.svg': 'image/svg+xml'
+};
+
+http.createServer((request, response) => {
+  const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  const requested = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const file = path.resolve(root, requested);
+
+  if (!file.startsWith(root + path.sep)) {
+    response.writeHead(403).end('Forbidden');
+    return;
+  }
+
+  fs.stat(file, (statError, stats) => {
+    if (statError || !stats.isFile()) {
+      response.writeHead(404).end('Not found');
+      return;
+    }
+
+    const rango = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range || '');
+    if (rango && Number(rango[1]) < stats.size) {
+      const start = Number(rango[1]);
+      const end = rango[2] ? Math.min(Number(rango[2]), stats.size - 1) : stats.size - 1;
+      response.writeHead(206, {
+        'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream',
+        'Content-Range': `bytes ${start}-${end}/${stats.size}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': end - start + 1
+      });
+      fs.createReadStream(file, { start, end }).pipe(response);
+      return;
+    }
+
+    response.writeHead(200, {
+      'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream',
+      'Cache-Control': 'no-cache'
+    });
+    fs.createReadStream(file).pipe(response);
+  });
+}).listen(port, '0.0.0.0', () => {
+  console.log(`Invitación disponible en http://0.0.0.0:${port}`);
+});

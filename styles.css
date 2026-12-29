@@ -1,0 +1,261 @@
+:root {
+  --noche: #0b1630;
+  --papel: #efe6db;
+  --tinta: #131d36;
+  font-family: "EB Garamond", Garamond, Georgia, serif;
+  background: var(--noche);
+  color: var(--tinta);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 300px; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Entrada: la ventana llena el alto de la pantalla; en el celular se recortan los costados. */
+.con-intro { overflow: hidden; }
+.intro {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: #070f24;
+}
+.intro__ventana {
+  position: relative;
+  flex: none;
+  height: 100vh;
+  height: 100dvh;
+  aspect-ratio: 1122 / 1402;
+  container-type: inline-size;
+  transform-origin: 50% 52%;
+}
+.intro__ventana img { display: block; width: 100%; height: 100%; user-select: none; }
+.intro__boton {
+  position: absolute;
+  left: 31%;
+  width: 38.2%;
+  aspect-ratio: 620 / 128;
+  padding: 0 0 0.3cqw;
+  border: 0;
+  background: url("assets/boton.webp") center / 100% 100%;
+  color: var(--papel);
+  font: 500 4.1cqw/1 "EB Garamond", Garamond, Georgia, serif;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.intro__boton:hover, .intro__boton:active { filter: brightness(1.35); }
+
+/* Al elegir, la cámara atraviesa el vidrio y aparece la portada. */
+.intro.saliendo { pointer-events: none; animation: irse 0.7s ease-in 0.7s forwards; }
+.intro.saliendo .intro__ventana { animation: atravesar 1.4s cubic-bezier(0.55, 0, 0.35, 1) forwards; }
+.intro.saliendo .intro__boton { opacity: 0; transition: opacity 0.25s; }
+@keyframes atravesar { to { transform: scale(3); } }
+@keyframes irse { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro.saliendo .intro__ventana { animation: none; }
+}
+
+/* Una sola tira continua. En la compu, la portada entra entera en el alto de la pantalla. */
+.tira {
+  position: relative;
+  width: min(100%, calc(100vh * 1122 / 1663));
+  margin-inline: auto;
+  overflow: clip;
+  background: var(--noche);
+  container-type: inline-size;
+}
+
+.pieza { position: relative; aspect-ratio: 1122 / var(--alto); }
+
+/* 1px de más: tapa la rayita que dejan los decimales entre una sección y la otra. */
+.pieza > img, .pieza > .hilo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% + 1px);
+  user-select: none;
+}
+.pieza > .hilo { height: 100%; pointer-events: none; }
+
+.zona {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--x) / 1122 * 100%);
+  top: calc((var(--y) + var(--o)) / var(--alto) * 100%);
+  width: calc(var(--an) / 1122 * 100%);
+  height: calc(var(--al) / var(--alto) * 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.boton { padding: 0; border: 0; background: transparent; cursor: pointer; }
+.boton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: rgba(196, 212, 240, 0.2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.boton:hover::after, .boton:active::after { opacity: 1; }
+.red { border-radius: 50%; }
+:focus-visible { outline: 2px solid #b9c9e6; outline-offset: 3px; }
+
+.nombres {
+  align-items: flex-end;
+  padding-bottom: 1.2cqw;
+  font-family: "Pinyon Script", cursive;
+  font-size: 10.5cqw;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.nombres.medio { font-size: 8.4cqw; }
+.nombres.largo { font-size: 6.4cqw; }
+.lugares { font-size: 4.7cqw; font-style: italic; }
+.numero {
+  color: var(--papel);
+  font-size: 12.4cqw;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.lugar { color: var(--papel); font-size: 4.4cqw; line-height: 1.2; white-space: pre-line; }
+.dress { font-size: 9cqw; font-style: italic; line-height: 1.15; white-space: pre-line; }
+
+.evitar { font-size: 4.8cqw; line-height: 1.25; white-space: pre-line; }
+.hasta { color: var(--papel); font-size: 4.6cqw; }
+
+/* Aguja: el punto de apoyo es el ojo, por donde sale el hilo (la mueve script.js). */
+.aguja {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: calc(480 / 1122 * 100cqw);
+  aspect-ratio: 480 / 40;
+  margin: calc(-21 / 1122 * 100cqw) 0 0 calc(-46 / 1122 * 100cqw);
+  transform-origin: calc(46 / 480 * 100%) 52.5%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  filter: drop-shadow(1px 2px 1.5px rgba(8, 14, 30, 0.45));
+  will-change: transform;
+}
+.aguja.visible { opacity: 1; }
+
+.carta {
+  /* 1% del ancho de la carta: todas las letras salen de acá */
+  --u: min(0.92vw, 4.4px, 0.704vh);
+  position: fixed;
+  width: calc(var(--u) * 100);
+  height: calc(var(--u) * 124.96);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: var(--tinta);
+  background: transparent;
+}
+.carta::backdrop { background: rgba(5, 10, 24, 0.78); }
+.carta img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carta h2 {
+  position: absolute;
+  inset: 19.5% 0 auto;
+  margin: 0;
+  font-size: calc(var(--u) * 13);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+.carta__datos { position: absolute; z-index: 1; inset: 43% 14% auto; display: grid; gap: calc(var(--u) * 4); justify-items: center; text-align: center; }
+.carta__datos p { margin: 0; font-size: calc(var(--u) * 6.4); line-height: 1.2; overflow-wrap: anywhere; }
+.carta__datos small { display: block; font-size: calc(var(--u) * 4.6); font-style: italic; }
+.carta__datos strong { font-weight: 500; }
+.carta__datos button {
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 7);
+  border: 1px solid var(--papel);
+  outline: 1px solid var(--tinta);
+  background: #14264b;
+  color: var(--papel);
+  font: 500 calc(var(--u) * 5.4)/1.2 "EB Garamond", Georgia, serif;
+  cursor: pointer;
+}
+.carta__cerrar {
+  position: absolute;
+  top: 10%;
+  right: 3%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: 400 34px/1 "EB Garamond", Georgia, serif;
+  cursor: pointer;
+}
+[hidden] { display: none !important; }
+
+.sonido {
+  position: fixed;
+  z-index: 5;
+  right: 14px;
+  top: 12px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--papel);
+  border-radius: 50%;
+  outline: 1px solid var(--tinta);
+  background: #14264b;
+  color: var(--papel);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+/* Rayita cruzada cuando está en pausa. */
+.sonido[aria-pressed="false"]::after {
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  width: 60%;
+  height: 1.5px;
+  content: "";
+  background: var(--papel);
+  transform: rotate(-45deg);
+}
+
+.aviso {
+  position: fixed;
+  z-index: 10;
+  bottom: 24px;
+  left: 50%;
+  width: max-content;
+  max-width: 88vw;
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px solid var(--tinta);
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 18px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.25s;
+}
+.aviso.visible { opacity: 1; }
