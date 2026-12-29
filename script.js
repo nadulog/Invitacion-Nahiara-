@@ -57,7 +57,7 @@ function prepararHilo() {
       lienzo.lista = true;
       dibujar(lienzo);
     };
-    lienzo.imagen.src = `assets/hilo/${nombre}.webp?v=4`;
+    lienzo.imagen.src = `assets/hilo/${nombre}.webp?v=5`;
     return lienzo;
   });
 

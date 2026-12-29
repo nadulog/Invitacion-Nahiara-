@@ -1,9 +1,8 @@
 :root {
   --noche: #0b1630;
   --papel: #efe6d6;
-  --rara: "Mystery Quest", "Almendra", Georgia, serif;
   --tinta: #131d36;
-  font-family: "Almendra", Georgia, serif;
+  font-family: "EB Garamond", Garamond, Georgia, serif;
   background: var(--noche);
   color: var(--tinta);
 }
@@ -46,19 +45,19 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .intro__hoja {
   position: absolute;
   inset: 0 50% 0 0;
-  background: url("assets/intro.webp?v=4") 0 0 / 200% 100%;
+  background: url("assets/intro.webp?v=5") 0 0 / 200% 100%;
   transform-origin: 0 50%;
   backface-visibility: hidden;
 }
 .intro__hoja--der { inset: 0 0 0 50%; background-position: 100% 0; transform-origin: 100% 50%; }
 .intro__titulo {
   position: absolute;
-  inset: 48.5% 0 auto;
+  inset: 47.8% 0 auto;
   margin: 0;
-  font: 12.5cqw/1 var(--rara);
   text-align: center;
 }
-.intro__titulo small { display: block; font-size: 5.6cqw; }
+.intro__titulo small { display: block; font-size: 4.6cqw; letter-spacing: 0.25em; text-indent: 0.25em; }
+.intro__titulo img { display: block; width: 45%; height: auto; margin: 1cqw auto 0; }
 .intro__boton {
   position: absolute;
   top: 71%;
@@ -77,7 +76,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: radial-gradient(ellipse at 50% 30%, #2a4272, #12203f 75%);
   box-shadow: 0 1cqw 2.4cqw rgba(4, 9, 22, 0.5);
   color: var(--papel);
-  font: 5.2cqw/1 "Almendra", Georgia, serif;
+  font: 5.2cqw/1 "EB Garamond", Garamond, Georgia, serif;
   text-decoration: none;
   cursor: pointer;
   transition: filter 0.2s;
@@ -140,27 +139,31 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .claro { color: var(--papel); }
 h1, h2 { font-weight: 400; }
 .portada-titulo { margin: 0; }
-.mis, .xv, .nombre, .titulo, .dia, .mes, .hora, .numero, .dress, .nombres { font-family: var(--rara); line-height: 1; }
-.mis { font-size: 8cqw; }
-.xv { font-size: 32cqw; }
-.nombre { font-size: 16.4cqw; }
-.titulo { font-size: 10.6cqw; }
-.titulo.medio { font-size: 9.4cqw; }
-.titulo.chico { font-size: 7.6cqw; }
+.mis, .xv, .titulo, .dia, .mes, .hora, .numero, .dress { line-height: 1; font-variant-numeric: lining-nums; }
+.mis { font-size: 8.4cqw; font-style: italic; }
+.xv { font-size: 33cqw; }
+.titulo { font-size: 11.8cqw; }
+.titulo.medio { font-size: 10cqw; }
+.titulo.chico { font-size: 8cqw; }
 .adorno { overflow: visible; }
-.texto { font-size: 4.5cqw; line-height: 1.2; white-space: pre-line; }
-.texto.grande { font-size: 5.3cqw; line-height: 1.25; }
+.texto { font-size: 4.6cqw; line-height: 1.2; white-space: pre-line; font-variant-numeric: lining-nums; }
+.texto.grande { font-size: 5.5cqw; line-height: 1.25; }
 .cursiva { font-style: italic; }
-.nombres { font-size: 10.5cqw; line-height: 1.05; text-wrap: balance; }
-.nombres.medio { font-size: 7.4cqw; }
-.nombres.largo { font-size: 6cqw; }
-.lugares { font-size: 4.7cqw; font-style: italic; }
-.numero { font-size: 16cqw; }
-.rotulo { font-size: 4.6cqw; }
-.dia { font-size: 29cqw; }
-.mes { font-size: 9.4cqw; }
-.hora { font-size: 10.6cqw; white-space: nowrap; }
-.dress { font-size: 10cqw; }
+.nombres { font-family: "Pinyon Script", cursive; font-size: 12cqw; line-height: 1.02; text-wrap: balance; }
+.nombres.medio { font-size: 7.8cqw; }
+.nombres.largo { font-size: 6.4cqw; }
+.lugares { font-size: 4.8cqw; font-style: italic; font-variant-numeric: lining-nums; }
+.numero { font-size: 14.5cqw; font-variant-numeric: lining-nums tabular-nums; }
+.rotulo { font-size: 4.8cqw; }
+.dia { font-size: 32cqw; }
+.mes { font-size: 10cqw; font-style: italic; }
+.hora { font-size: 11.6cqw; white-space: nowrap; }
+.dress { font-size: 10cqw; font-style: italic; }
+
+.relato { flex-direction: column; gap: 2.5cqw; font-size: 4.2cqw; line-height: 1.2; text-wrap: balance; font-variant-numeric: lining-nums; }
+.relato h2 { margin: 0; font-size: 6.4cqw; line-height: 1.05; letter-spacing: 0.04em; white-space: nowrap; text-transform: uppercase; }
+.relato p { margin: 0; }
+.relato img { width: 84%; height: auto; }
 
 /* Aguja: el punto de apoyo es el ojo, por donde sale el hilo (la mueve script.js). */
 .aguja {
@@ -200,7 +203,7 @@ h1, h2 { font-weight: 400; }
   inset: 19.5% 0 auto;
   margin: 0;
   font-size: calc(var(--u) * 13);
-  font-family: var(--rara);
+  font-style: italic;
   font-weight: 400;
   line-height: 1;
   text-align: center;
@@ -215,7 +218,7 @@ h1, h2 { font-weight: 400; }
   outline: 1px solid var(--tinta);
   background: #14264b;
   color: var(--papel);
-  font: 500 calc(var(--u) * 5.4)/1.2 "Almendra", Georgia, serif;
+  font: 500 calc(var(--u) * 5.4)/1.2 "EB Garamond", Garamond, Georgia, serif;
   cursor: pointer;
 }
 .carta__datos button { border-radius: 10px / 50%; }
@@ -228,7 +231,7 @@ h1, h2 { font-weight: 400; }
   border: 0;
   background: transparent;
   color: var(--tinta);
-  font: 400 34px/1 "Almendra", Georgia, serif;
+  font: 400 34px/1 "EB Garamond", Garamond, Georgia, serif;
   cursor: pointer;
 }
 [hidden] { display: none !important; }
