@@ -1,6 +1,6 @@
 :root {
   --noche: #0b1630;
-  --papel: #efe6db;
+  --papel: #efe6d6;
   --tinta: #131d36;
   font-family: "EB Garamond", Garamond, Georgia, serif;
   background: var(--noche);
@@ -20,7 +20,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
-/* Entrada: la ventana llena el alto de la pantalla; en el celular se recortan los costados. */
+/* Entrada: las puertas del castillo cubren la pantalla. */
 .con-intro { overflow: hidden; }
 .intro {
   position: fixed;
@@ -34,42 +34,72 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .intro__ventana {
   position: relative;
   flex: none;
-  height: 100vh;
-  height: 100dvh;
-  aspect-ratio: 1122 / 1402;
+  align-self: center;
+  width: max(min(100vw, 620px), calc(100vh * 1122 / 1995));
+  width: max(min(100vw, 620px), calc(100dvh * 1122 / 1995));
+  aspect-ratio: 1122 / 1995;
   container-type: inline-size;
   transform-origin: 50% 52%;
 }
-.intro__ventana img { display: block; width: 100%; height: 100%; user-select: none; }
+/* Las dos hojas del portón: media imagen cada una. */
+.intro__hoja {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: url("assets/intro.webp?v=7") 0 0 / 200% 100%;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+}
+.intro__hoja--der { inset: 0 0 0 50%; background-position: 100% 0; transform-origin: 100% 50%; }
+.intro__titulo {
+  position: absolute;
+  inset: 47.8% 0 auto;
+  margin: 0;
+  text-align: center;
+}
+.intro__titulo small { display: block; font-size: 4.6cqw; letter-spacing: 0.25em; text-indent: 0.25em; }
+.intro__titulo img { display: block; width: 45%; height: auto; margin: 1cqw auto 0; }
 .intro__boton {
   position: absolute;
-  left: 31%;
-  width: 38.2%;
-  aspect-ratio: 620 / 128;
+  top: 71%;
+  left: 28%;
+  width: 44%;
+  height: 10cqw;
+}
+.intro__boton + .intro__boton { top: 77.5%; }
+
+/* Todos los botones: chapa azul noche con doble filete. */
+.intro__boton, .boton {
   padding: 0 0 0.3cqw;
-  border: 0;
-  background: url("assets/boton.webp") center / 100% 100%;
+  border: 0.35cqw solid var(--papel);
+  border-radius: 2.4cqw / 50%;
+  outline: 0.5cqw solid #0c1732;
+  background: radial-gradient(ellipse at 50% 30%, #2a4272, #12203f 75%);
+  box-shadow: 0 1cqw 2.4cqw rgba(4, 9, 22, 0.5);
   color: var(--papel);
-  font: 500 4.1cqw/1 "EB Garamond", Garamond, Georgia, serif;
+  font: 5.2cqw/1 "EB Garamond", Garamond, Georgia, serif;
+  text-decoration: none;
   cursor: pointer;
   transition: filter 0.2s;
 }
-.intro__boton:hover, .intro__boton:active { filter: brightness(1.35); }
+.intro__boton { font-size: 4.9cqw; }
+.intro__boton:hover, .intro__boton:active, .boton:hover, .boton:active { filter: brightness(1.35); }
 
-/* Al elegir, la cámara atraviesa el vidrio y aparece la portada. */
-.intro.saliendo { pointer-events: none; animation: irse 0.7s ease-in 0.7s forwards; }
-.intro.saliendo .intro__ventana { animation: atravesar 1.4s cubic-bezier(0.55, 0, 0.35, 1) forwards; }
-.intro.saliendo .intro__boton { opacity: 0; transition: opacity 0.25s; }
-@keyframes atravesar { to { transform: scale(3); } }
+/* Al elegir, el portón se abre y aparece la portada. */
+.intro.saliendo { pointer-events: none; background: transparent; animation: irse 0.4s ease-in 1s forwards; }
+.intro.saliendo .intro__ventana { perspective: 900px; }
+.intro.saliendo .intro__hoja { animation: abrir 1.4s cubic-bezier(0.5, 0, 0.3, 1) forwards; }
+.intro.saliendo .intro__hoja--der { --giro: 105deg; }
+.intro.saliendo .intro__boton, .intro.saliendo .intro__titulo { opacity: 0; transition: opacity 0.2s; }
+@keyframes abrir { to { transform: rotateY(var(--giro, -105deg)); } }
 @keyframes irse { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .intro.saliendo .intro__ventana { animation: none; }
+  .intro.saliendo .intro__hoja { animation: none; }
 }
 
 /* Una sola tira continua. En la compu, la portada entra entera en el alto de la pantalla. */
 .tira {
   position: relative;
-  width: min(100%, calc(100vh * 1122 / 1663));
+  width: min(100%, max(420px, calc(100vh * 1122 / 1865)));
   margin-inline: auto;
   overflow: clip;
   background: var(--noche);
@@ -103,42 +133,54 @@ a, button { -webkit-tap-highlight-color: transparent; }
   text-align: center;
 }
 
-.boton { padding: 0; border: 0; background: transparent; cursor: pointer; }
-.boton::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: rgba(196, 212, 240, 0.2);
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.boton:hover::after, .boton:active::after { opacity: 1; }
 .red { border-radius: 50%; }
 :focus-visible { outline: 2px solid #b9c9e6; outline-offset: 3px; }
 
-.nombres {
-  align-items: flex-end;
-  padding-bottom: 1.2cqw;
-  font-family: "Pinyon Script", cursive;
-  font-size: 10.5cqw;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-.nombres.medio { font-size: 8.4cqw; }
+.claro { color: var(--papel); }
+h1, h2 { font-weight: 400; }
+.portada-titulo { margin: 0; }
+.mis, .titulo, .dia, .mes, .hora, .numero, .dress { line-height: 1; font-variant-numeric: lining-nums; }
+.mis { font-size: 6.2cqw; letter-spacing: 0.3em; text-indent: 0.3em; }
+.titulo { font-size: 11.8cqw; }
+.titulo.medio { font-size: 10cqw; }
+.titulo.chico { font-size: 8cqw; }
+.adorno { overflow: visible; }
+.texto { font-size: 4.6cqw; line-height: 1.2; white-space: pre-line; font-variant-numeric: lining-nums; }
+.texto.grande { font-size: 5.5cqw; line-height: 1.25; }
+.cursiva { font-style: italic; }
+.nombres { font-family: "Pinyon Script", cursive; font-size: 12cqw; line-height: 1.02; text-wrap: balance; }
+.nombres.medio { font-size: 7.8cqw; }
 .nombres.largo { font-size: 6.4cqw; }
-.lugares { font-size: 4.7cqw; font-style: italic; }
-.numero {
-  color: var(--papel);
-  font-size: 12.4cqw;
-  font-weight: 500;
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.lugar { color: var(--papel); font-size: 4.4cqw; line-height: 1.2; white-space: pre-line; }
-.dress { font-size: 9cqw; font-style: italic; line-height: 1.15; white-space: pre-line; }
+.lugares { font-size: 4.8cqw; font-style: italic; font-variant-numeric: lining-nums; }
+.numero { font-size: 14.5cqw; font-variant-numeric: lining-nums tabular-nums; }
+.rotulo { font-size: 4.8cqw; }
+.dia { font-size: 32cqw; }
+.mes { font-size: 10cqw; font-style: italic; }
+.hora { font-size: 11.6cqw; white-space: nowrap; }
+.dress { font-size: 10cqw; font-style: italic; }
 
-.evitar { font-size: 4.8cqw; line-height: 1.25; white-space: pre-line; }
-.hasta { color: var(--papel); font-size: 4.6cqw; }
+.relato { flex-direction: column; gap: 2.5cqw; font-size: 4.2cqw; line-height: 1.2; text-wrap: balance; font-variant-numeric: lining-nums; }
+.relato h2 { margin: 0; font-size: 6.4cqw; line-height: 1.05; letter-spacing: 0.04em; white-space: nowrap; text-transform: uppercase; }
+.relato p { margin: 0; }
+.relato img { width: 84%; height: auto; }
+
+/* Murciélago: ala izquierda, ala derecha y cuerpo fijo encima; las alas giran desde el cuerpo. */
+.murcielago { position: absolute; z-index: 1; pointer-events: none; }
+.murcielago i {
+  position: absolute;
+  inset: 0;
+  background: 0 0 / 100% 100% no-repeat;
+  transform-origin: var(--cx) var(--cy);
+}
+.murcielago i:nth-child(1) { --lado: 1; clip-path: inset(-30% calc(100% - var(--cx)) -30% 0); }
+.murcielago i:nth-child(2) { --lado: -1; clip-path: inset(-30% 0 -30% var(--cx)); }
+.murcielago i:nth-child(3) { clip-path: inset(0 calc(94% - var(--cx)) 0 calc(var(--cx) - 6%)); }
+.murcielago i:not(:nth-child(3)) { animation: aletear var(--ritmo) ease-in-out var(--espera) infinite alternate; }
+@keyframes aletear {
+  from { transform: rotate(calc(var(--lado) * 13deg)) scaleX(0.92); }
+  to { transform: rotate(calc(var(--lado) * -24deg)) scaleX(0.84); }
+}
+@media (prefers-reduced-motion: reduce) { .murcielago i { animation: none !important; } }
 
 /* Aguja: el punto de apoyo es el ojo, por donde sale el hilo (la mueve script.js). */
 .aguja {
@@ -193,9 +235,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
   outline: 1px solid var(--tinta);
   background: #14264b;
   color: var(--papel);
-  font: 500 calc(var(--u) * 5.4)/1.2 "EB Garamond", Georgia, serif;
+  font: 500 calc(var(--u) * 5.4)/1.2 "EB Garamond", Garamond, Georgia, serif;
   cursor: pointer;
 }
+.carta__datos button { border-radius: 10px / 50%; }
 .carta__cerrar {
   position: absolute;
   top: 10%;
@@ -205,7 +248,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border: 0;
   background: transparent;
   color: var(--tinta);
-  font: 400 34px/1 "EB Garamond", Georgia, serif;
+  font: 400 34px/1 "EB Garamond", Garamond, Georgia, serif;
   cursor: pointer;
 }
 [hidden] { display: none !important; }

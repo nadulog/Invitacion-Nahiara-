@@ -57,7 +57,7 @@ function prepararHilo() {
       lienzo.lista = true;
       dibujar(lienzo);
     };
-    lienzo.imagen.src = `assets/hilo/${nombre}.webp?v=2`;
+    lienzo.imagen.src = `assets/hilo/${nombre}.webp?v=7`;
     return lienzo;
   });
 
@@ -247,6 +247,27 @@ intro.addEventListener("click", (e) => {
     $("boton-sonido").hidden = false;
     cargada.then(empezarACoser);
   }, 1450);
+});
+
+/* ---------- Murciélagos: quietos en su lugar, solo mueven las alas ---------- */
+window.MURCIELAGOS.forEach((m, i) => {
+  const enIntro = m.pieza === "intro";
+  const derecha = enIntro && m.x > ANCHO / 2;
+  const donde = enIntro
+    ? document.querySelector(derecha ? ".intro__hoja--der" : ".intro__hoja")
+    : document.querySelector(`[data-pieza="${m.pieza}"]`);
+  const ancho = enIntro ? ANCHO / 2 : ANCHO;
+  const alto = enIntro ? 1995 : Number(donde.style.getPropertyValue("--alto"));
+  const corrido = enIntro ? 0 : Number(donde.style.getPropertyValue("--o"));
+  const bicho = document.createElement("span");
+  bicho.className = "murcielago";
+  bicho.setAttribute("aria-hidden", "true");
+  bicho.style.cssText = `left:${(m.x - (derecha ? ancho : 0)) / ancho * 100}%;top:${(m.y + corrido) / alto * 100}%;`
+    + `width:${m.an / ancho * 100}%;height:${m.al / alto * 100}%;--cx:${m.cx}%;--cy:${m.cy}%;`
+    + `--ritmo:${[0.62, 0.78, 0.7, 0.86, 0.66][i % 5]}s;--espera:${-(i * 0.37) % 1.5}s`;
+  bicho.innerHTML = "<i></i><i></i><i></i>";
+  bicho.querySelectorAll("i").forEach((parte) => { parte.style.backgroundImage = `url(${m.src})`; });
+  donde.append(bicho);
 });
 
 /* ---------- Cuenta regresiva ---------- */
