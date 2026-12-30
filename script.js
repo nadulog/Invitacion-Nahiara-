@@ -1,6 +1,6 @@
 /* Datos de la fiesta. Lo que está vacío todavía falta: el botón avisa y el texto no se muestra. */
 const DATOS = {
-  inicio: "2027-01-29T22:30:00-03:00",
+  inicio: "2027-01-29T22:00:00-03:00",
   lugar: "La Morocha New\nFiambalá, Catamarca",
   mapa: "https://maps.app.goo.gl/dc7hyPFKtYAmf8oTA?g_st=ic",
   dressCode: "Elegante",
